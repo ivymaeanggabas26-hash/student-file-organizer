@@ -86,15 +86,29 @@ window.addEventListener('hashchange', route);
 // ===== Login =====
 function renderLogin() {
   app.innerHTML = `
-    <div class="login-wrap">
-      <form class="card login-card" id="login">
-        <h1>Welcome</h1>
-        <p class="muted">Sign in with your full name and Gmail. No password needed.</p>
-        <label>Full name <input id="name" autocomplete="name" placeholder="Juan Dela Cruz"></label>
-        <label>Gmail <input id="gmail" type="email" placeholder="yourname@gmail.com"></label>
-        <div id="msg"></div>
-        <button class="btn btn-primary btn-block" id="login-btn" type="submit">Continue</button>
-      </form>
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <div class="auth-logo">📁</div>
+        <h1>Student File Organizer</h1>
+        <p>Submit your files in folders, track their status, and share each folder with a QR code.</p>
+        <ul class="auth-points">
+          <li>✔ Upload several files in one folder</li>
+          <li>✔ Organizer review with one click</li>
+          <li>✔ QR code opens the folder on any phone</li>
+        </ul>
+      </aside>
+      <section class="auth-form-wrap">
+        <form class="auth-form" id="login">
+          <div>
+            <h2>Sign in</h2>
+            <p class="muted">Use your full name and Gmail. No password needed.</p>
+          </div>
+          <label>Full name <input id="name" autocomplete="name" placeholder="Juan Dela Cruz"></label>
+          <label>Gmail <input id="gmail" type="email" placeholder="yourname@gmail.com"></label>
+          <div id="msg"></div>
+          <button class="btn btn-primary btn-block" id="login-btn" type="submit">Continue</button>
+        </form>
+      </section>
     </div>`;
 
   $('#login').onsubmit = async (e) => {
@@ -124,9 +138,22 @@ function renderLogin() {
   };
 }
 
+// ===== Dashboard header =====
+function dashHeader(user, subtitle) {
+  const label = user && user.role === 'admin' ? 'Organizer' : 'Student';
+  return `
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow">${label} dashboard</p>
+        <h2>Welcome, ${esc(user ? user.name : '')}</h2>
+        <p>${subtitle}</p>
+      </div>
+    </div>`;
+}
+
 // ===== Student =====
 function renderStudent(user) {
-  app.innerHTML = `
+  app.innerHTML = `${dashHeader(user, 'Submit folders and track their status.')}
     <div class="grid-2">
       <section class="card">
         <h2>Submit a new folder</h2>
@@ -216,8 +243,9 @@ let allRows = [];
 
 function renderOrganizer() {
   app.innerHTML = `
+    ${dashHeader(store.get('sfo_session', null), 'Review folders and generate QR codes.')}
     <div class="page-head">
-      <h2>Organizer Dashboard</h2>
+      <h2>All folders</h2>
       <button class="btn" data-refresh="1">Refresh</button>
     </div>
     <div class="stats">
