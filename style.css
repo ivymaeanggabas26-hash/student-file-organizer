@@ -319,3 +319,76 @@ input:focus, textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ===== Professional layout (v3): login split screen and dashboard header ===== */
+
+/* Login: split card with brand panel */
+.auth-shell {
+  max-width: 960px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  animation: rise 0.35s ease both;
+}
+.auth-brand {
+  padding: 2.75rem 2.5rem;
+  background: linear-gradient(160deg, var(--brand), var(--brand-2));
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+.auth-brand h1 { color: #fff; font-size: 2rem; margin: 0; }
+.auth-brand p { opacity: 0.9; margin: 0; }
+.auth-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+.auth-points { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; flex-direction: column; gap: 0.55rem; font-size: 0.93rem; }
+.auth-form-wrap { padding: 2.75rem 2.5rem; display: flex; align-items: center; }
+.auth-form { width: 100%; display: flex; flex-direction: column; gap: 1.1rem; }
+.auth-form h2 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+.auth-form > div p { margin: 0; }
+
+/* Dashboards: welcome banner */
+.dash-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.25);
+  color: #fff;
+  animation: rise 0.35s ease both;
+}
+.dash-head h2 { color: #fff; font-size: 1.5rem; margin: 0 0 0.2rem; }
+.dash-head p { color: rgba(255, 255, 255, 0.85); margin: 0; }
+.eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; margin: 0 0 0.35rem !important; }
+
+/* Organizer folder heading */
+.page-head h2 { font-size: 1.25rem; }
+
+/* Phones */
+@media (max-width: 760px) {
+  .auth-shell { grid-template-columns: 1fr; margin-top: 0.5rem; }
+  .auth-brand { padding: 1.75rem 1.5rem; }
+  .auth-brand h1 { font-size: 1.5rem; }
+  .auth-points { display: none; }
+  .auth-form-wrap { padding: 1.75rem 1.5rem; }
+  .dash-head { padding: 1.2rem; }
+  .dash-head h2 { font-size: 1.25rem; }
+}
