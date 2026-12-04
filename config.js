@@ -1,2 +1,2 @@
-const SUPABASE_URL = "https://fyzrmmglbcrzbybespyy.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://fyzrmmglbcrzbybespyy.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ5enJtbWdsYmNyemJ5YmVzcHl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNjE1OTksImV4cCI6MjExMTkzNzU5OX0.HbLtlIZmsQl1UKzvyx3C5qvV_9tFDT5dE2fDzbMV-qE";
